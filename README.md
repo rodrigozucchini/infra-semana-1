@@ -124,12 +124,11 @@ Linux es el **kernel**; una **distribución** = kernel + herramientas + gestor d
 
 ## 6. Jerarquía de archivos (FHS)
 
-# 6. Jerarquía de archivos Linux (FHS)
-
 En Linux todo parte de una única raíz `/`. A diferencia de Windows, no existen unidades como `C:` o `D:`. Los discos y dispositivos se montan dentro de directorios.
 
 ## Diagrama de jerarquía
 
+```text
 /
 ├── bin/        → Comandos esenciales (ls, cp, mv, cat)
 ├── sbin/       → Comandos administrativos del sistema
@@ -253,12 +252,6 @@ tree -L 2 /
 - `/proc` = Información de procesos.
 
 **Importante:** En Ubuntu moderno, `/bin` y `/sbin` normalmente son enlaces simbólicos hacia `/usr/bin` y `/usr/sbin`. Además, `/proc` y `/sys` son sistemas de archivos virtuales, no directorios convencionales.
-
-```
-
-Archivos clave: `/etc/passwd` (usuarios), `/etc/group` (grupos), `/etc/shadow` (contraseñas cifradas), `/etc/hosts`, `/etc/fstab` (montajes), `/var/log/` (logs).
-
-**Rutas:** absoluta empieza con `/` (`/etc/hosts`); relativa parte del directorio actual (`../docs`). `~` = tu home, `.` = aquí, `..` = arriba.
 
 ---
 
