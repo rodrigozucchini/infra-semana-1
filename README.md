@@ -124,23 +124,136 @@ Linux es el **kernel**; una **distribución** = kernel + herramientas + gestor d
 
 ## 6. Jerarquía de archivos (FHS)
 
-En Linux todo cuelga de una sola raíz `/` (no hay `C:` ni `D:`). Los discos se **montan** en carpetas.
+# 6. Jerarquía de archivos Linux (FHS)
 
-```
+En Linux todo parte de una única raíz `/`. A diferencia de Windows, no existen unidades como `C:` o `D:`. Los discos y dispositivos se montan dentro de directorios.
+
+## Diagrama de jerarquía
+
 /
-├── bin, sbin   → comandos esenciales (hoy son enlaces a /usr/bin y /usr/sbin)
-├── boot        → kernel y gestor de arranque (GRUB)
-├── dev         → dispositivos como archivos (/dev/sda = disco)
-├── etc         → ⚙️  CONFIGURACIÓN del sistema (texto plano)
-├── home        → carpetas de los usuarios (/home/ana)
-├── root        → home del usuario root
-├── var         → datos que cambian: /var/log (logs), /var/www, colas, caches
-├── tmp         → temporales (se borran al reiniciar)
-├── usr         → programas y librerías instalados
-├── opt         → software de terceros instalado aparte
-├── mnt, media  → puntos de montaje (manual / automático)
-├── proc, sys   → archivos virtuales con info del kernel y procesos
-└── srv         → datos servidos por el equipo
+├── bin/        → Comandos esenciales (ls, cp, mv, cat)
+├── sbin/       → Comandos administrativos del sistema
+├── boot/       → Kernel y archivos de arranque (GRUB)
+├── dev/        → Dispositivos representados como archivos
+├── etc/        → Configuración del sistema
+│   ├── passwd      → Información de usuarios
+│   ├── shadow      → Contraseñas cifradas
+│   ├── group       → Información de grupos
+│   ├── hosts       → Resolución local de nombres
+│   ├── fstab       → Montajes automáticos
+│   └── ssh/        → Configuración de SSH
+│
+├── home/       → Directorios personales de usuarios
+│   ├── ana/
+│   ├── pedro/
+│   └── usuario/
+│
+├── root/       → Directorio personal del administrador root
+├── var/        → Datos variables del sistema
+│   ├── log/        → Registros (logs)
+│   ├── www/        → Archivos de servidores web
+│   ├── cache/      → Datos en caché
+│   ├── spool/      → Colas de trabajos
+│   └── lib/        → Datos variables de aplicaciones
+│
+├── tmp/        → Archivos temporales
+├── usr/        → Programas, librerías y documentación
+│   ├── bin/        → Ejecutables
+│   ├── sbin/       → Herramientas administrativas
+│   ├── lib/        → Bibliotecas
+│   ├── share/      → Datos compartidos y documentación
+│   └── local/      → Software instalado localmente
+│
+├── opt/        → Software adicional de terceros
+├── mnt/        → Puntos de montaje manuales
+├── media/      → Montaje automático de dispositivos extraíbles
+├── proc/       → Información virtual de procesos y kernel
+├── sys/        → Información virtual de dispositivos y kernel
+└── srv/        → Datos ofrecidos por servicios del sistema
+```
+
+## ¿Para qué sirve cada directorio?
+
+| Directorio | Función |
+|---|---|
+| `/` | Raíz de todo el sistema de archivos. |
+| `/bin` | Comandos esenciales del sistema. |
+| `/sbin` | Herramientas administrativas. |
+| `/boot` | Archivos necesarios para iniciar Linux. |
+| `/dev` | Representación de dispositivos. |
+| `/etc` | Archivos de configuración del sistema. |
+| `/home` | Directorios personales de usuarios normales. |
+| `/root` | Directorio personal del administrador root. |
+| `/var` | Datos que cambian durante el funcionamiento del sistema. |
+| `/tmp` | Archivos temporales. |
+| `/usr` | Programas, librerías y documentación. |
+| `/opt` | Software adicional de terceros. |
+| `/mnt` | Puntos de montaje manuales. |
+| `/media` | Montaje de dispositivos extraíbles. |
+| `/proc` | Información sobre procesos y kernel. |
+| `/sys` | Información sobre dispositivos y kernel. |
+| `/srv` | Datos utilizados por servicios del sistema. |
+
+## Archivos importantes de `/etc`
+
+| Archivo | Función |
+|---|---|
+| `/etc/passwd` | Información de los usuarios del sistema. |
+| `/etc/shadow` | Contraseñas cifradas y datos de expiración. |
+| `/etc/group` | Información de grupos. |
+| `/etc/hosts` | Asociación local entre IP y nombres de host. |
+| `/etc/fstab` | Configuración de montajes automáticos. |
+
+## Rutas en Linux
+
+- **Ruta absoluta:** comienza desde la raíz `/`. Ejemplo: `/etc/hosts`.
+- **Ruta relativa:** parte del directorio actual. Ejemplo: `../documentos`.
+- `~` : representa el directorio personal del usuario actual.
+- `.` : representa el directorio actual.
+- `..` : representa el directorio padre.
+
+## Comandos para explorar la jerarquía
+
+```bash
+# Mostrar el directorio actual
+pwd
+
+# Listar la raíz del sistema
+ls -la /
+
+# Explorar configuraciones
+ls -la /etc
+
+# Consultar los usuarios
+cat /etc/passwd
+
+# Mostrar las primeras 5 líneas
+head -n 5 /etc/passwd
+
+# Consultar los logs
+ls -la /var/log
+
+# Consultar discos y puntos de montaje
+df -h
+
+# Mostrar la estructura de directorios
+tree -L 2 /
+```
+
+## Conceptos que tenés que recordar
+
+- `/etc` = Configuración.
+- `/home` = Usuarios.
+- `/root` = Administrador.
+- `/var/log` = Registros del sistema.
+- `/tmp` = Archivos temporales.
+- `/boot` = Arranque.
+- `/dev` = Dispositivos.
+- `/usr` = Programas y librerías.
+- `/proc` = Información de procesos.
+
+**Importante:** En Ubuntu moderno, `/bin` y `/sbin` normalmente son enlaces simbólicos hacia `/usr/bin` y `/usr/sbin`. Además, `/proc` y `/sys` son sistemas de archivos virtuales, no directorios convencionales.
+
 ```
 
 Archivos clave: `/etc/passwd` (usuarios), `/etc/group` (grupos), `/etc/shadow` (contraseñas cifradas), `/etc/hosts`, `/etc/fstab` (montajes), `/var/log/` (logs).
